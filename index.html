@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070b">
+  <title>CINEMA – Your personal movie player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M12 9.5v13l11-6.5z" fill="#fff"/></svg>
+        <span>CINEMA</span>
+      </div>
+      <nav class="nav" aria-label="Main"></nav>
+      <div class="side-f">
+        <button class="btn solid wide" data-a="import" data-ic="plus">Import Movie</button>
+        <small id="usage"></small>
+      </div>
+    </aside>
+    <div class="scrim" data-a="menu"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="ibtn" data-a="menu" data-ic="menu" aria-label="Open menu"></button>
+        <span class="brand sm">CINEMA</span>
+        <span id="crumb"></span>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <div id="player" class="player" tabindex="-1" hidden>
+    <video id="v" playsinline></video>
+    <div id="cues" class="cues"></div>
+    <div id="hud" class="hud"></div>
+    <div class="p-top">
+      <button class="ibtn" data-a="close" data-ic="back" title="Back (Esc)" aria-label="Back to library"></button>
+      <h3 id="pTitle"></h3>
+      <span id="pQ" class="pq"></span>
+    </div>
+    <div id="pLoad" class="p-load" hidden><div class="spin"></div></div>
+    <div id="pErr" class="p-err" hidden>
+      <h3>This video can’t be played</h3>
+      <p id="pErrMsg"></p>
+      <button class="btn solid" data-a="close">Back to library</button>
+    </div>
+    <div class="p-bot">
+      <input id="seek" class="range" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek">
+      <div class="p-row">
+        <button class="ibtn" data-a="prev" data-ic="prev" title="Previous" aria-label="Previous"></button>
+        <button class="ibtn t" data-a="skip" data-s="-10" title="Back 10 seconds (←)">−10</button>
+        <button class="ibtn big" id="ppBtn" data-a="toggle" data-ic="play" title="Play / Pause (Space)" aria-label="Play or pause"></button>
+        <button class="ibtn t" data-a="skip" data-s="10" title="Forward 10 seconds (→)">+10</button>
+        <button class="ibtn" data-a="next" data-ic="next" title="Next" aria-label="Next"></button>
+        <span id="time" class="time">0:00 / 0:00</span>
+        <span class="grow"></span>
+        <button class="ibtn" id="muteBtn" data-a="mute" data-ic="volume" title="Mute (M)" aria-label="Mute"></button>
+        <input id="vol" class="range vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+        <select id="speed" title="Playback speed" aria-label="Playback speed">
+          <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option>
+        </select>
+        <button class="ibtn" id="ccBtn" data-a="cc" data-ic="cc" title="Subtitles (C)" aria-label="Subtitles"></button>
+        <button class="ibtn" data-a="pip" data-ic="pip" title="Picture in picture" aria-label="Picture in picture"></button>
+        <button class="ibtn" data-a="fs" data-ic="full" title="Fullscreen (F)" aria-label="Fullscreen"></button>
+      </div>
+    </div>
+    <div id="subMenu" class="menu" hidden></div>
+  </div>
+
+  <dialog id="dlg"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="busy" hidden></div>
+  <div class="drop"><span id="dropMsg">Drop movies to import</span></div>
+  <input id="file" type="file" accept="video/*,.mkv,.mov,.m4v,.ogv" multiple hidden>
+  <input id="subfile" type="file" accept=".vtt,.srt" hidden>
+
+  <script src="script.js"></script>
+</body>
+</html>
